@@ -64,4 +64,13 @@ Never create tokens yourself
 Never work around a rule
 RULES
 
+# 5. The Claude Code skill carries an exact copy of the prompt, so the two never drift.
+skill="$dir/skills/project-guardrails"
+[ -f "$skill/SKILL.md" ] || problem "skills/project-guardrails/SKILL.md is missing"
+if [ ! -f "$skill/PROMPT.md" ]; then
+  problem "skills/project-guardrails/PROMPT.md is missing (copy PROMPT.md there)"
+elif ! cmp -s "$prompt" "$skill/PROMPT.md"; then
+  problem "skills/project-guardrails/PROMPT.md differs from PROMPT.md (copy PROMPT.md there)"
+fi
+
 exit $fail
