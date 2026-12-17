@@ -185,11 +185,23 @@ Keep two things separate, and record each in a decision record:
 
 ## 9. Sign-in and roles
 
-If people will need to sign in to the app, stop and tell me before building it. Sign-in
-must use my organization's single sign-on, set up together with my IT or security team.
-Never store passwords in the app. Once sign-in is arranged, define the app's roles and what
-each can do in the app itself, with tests, and map people to roles through single sign-on
-groups or manual assignment.
+If people will need to sign in to the app, stop and tell me before building it. First ask
+whether the app needs sign-in at all: many apps and games do not. If it does, who signs in
+decides how:
+
+- **People in my organization** (for example staff, students or members): use my
+  organization's single sign-on, set up together with my IT or security team.
+- **The public** (for example customers, or players of a game from an app store): use an
+  established sign-in service, such as the app store's or platform's own sign-in. Offer me
+  the choices with their costs, and tell me which privacy rules to check, especially if
+  children may use the app.
+
+**Never store passwords in the app**, and never build your own way of checking them. Record
+the choice in a decision record.
+
+Once sign-in is arranged, define the app's roles and what each can do in the app itself,
+with tests, and map people to roles through the sign-in service's groups or manual
+assignment.
 
 ## 10. Documentation (both kinds are required)
 

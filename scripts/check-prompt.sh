@@ -67,6 +67,8 @@ Build only what the issue asks for
 **Negative tests**
 **Regression tests**
 .claude/settings.local.json
+stop and tell me before building it
+Never store passwords in the app
 RULES
 
 exit $fail

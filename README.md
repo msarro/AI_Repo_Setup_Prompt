@@ -45,8 +45,8 @@ push to main and invalid input being rejected.
    licenses are allowed.
 4. Review and merge its pull requests yourself. The agent never merges.
 5. **Never paste passwords, keys, tokens or sign-in details into the chat.** If the agent
-   needs one, it should tell you where to put it yourself. If your app needs people to sign
-   in, involve your IT or security team.
+   needs one, it should tell you where to put it yourself. If your app is for your
+   organization and needs people to sign in, involve your IT or security team.
 6. If you work alone, consider a colleague or a second account as a reviewer. Otherwise
    "review" means reading your own pull requests.
 
@@ -113,6 +113,8 @@ as long as you give credit, for example:
     tests, and all of them run on every pull request (#9)
   - the local settings of AI tools, such as `.claude/settings.local.json`, stay out of the
     repository, because approved commands saved there can contain passwords or tokens (#5)
+  - sign-in depends on who signs in: an organization's single sign-on for its own people, an
+    established sign-in service for the public, or none at all (#7)
 - **1.1**: the GitHub command-line tool is optional (the agent checks what you have and
   offers browser steps); the sign-in fill-in line is removed; new rule never to paste
   passwords, keys, tokens or sign-in details into the chat. The `prompt` check enforces
