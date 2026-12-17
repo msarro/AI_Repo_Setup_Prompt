@@ -64,6 +64,8 @@ Never create tokens yourself
 Never work around a rule
 first build a tracer bullet
 Build only what the issue asks for
+**Negative tests**
+**Regression tests**
 RULES
 
 exit $fail

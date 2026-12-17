@@ -9,7 +9,8 @@ any features are written, the agent sets up, and explains in plain language:
 - an issue for every change, and a locked main branch that only accepts pull requests
 - one thin, working slice at a time (a "tracer bullet"), instead of large chunks of code at
   once
-- tests written first and shown failing
+- tests written first and shown failing, including tests for bad input (negative tests) and
+  for bugs that were fixed before (regression tests)
 - an automated pipeline: formatting, linting, tests, scans for leaked secrets and
   vulnerable dependencies, a license check, and a software bill of materials (SBOM)
 - the same checks on your own computer before every push
@@ -17,8 +18,8 @@ any features are written, the agent sets up, and explains in plain language:
 - documentation for users and maintainers, and one rules file (`AGENTS.md`) that every AI
   tool follows
 
-It then proves the protections work by showing a failing test, a fake password and a direct
-push to main being rejected.
+It then proves the protections work by showing a failing test, a fake password, a direct
+push to main and invalid input being rejected.
 
 ## Before you start
 
@@ -108,6 +109,8 @@ as long as you give credit, for example:
 - **1.2**:
   - tracer bullets: build one thin, working slice from end to end first, then widen it in
     small steps, and build only what the issue asks for (new section 2a, #8)
+  - testing names the kinds of test to use: unit, end-to-end, negative, regression and smoke
+    tests, and all of them run on every pull request (#9)
 - **1.1**: the GitHub command-line tool is optional (the agent checks what you have and
   offers browser steps); the sign-in fill-in line is removed; new rule never to paste
   passwords, keys, tokens or sign-in details into the chat. The `prompt` check enforces

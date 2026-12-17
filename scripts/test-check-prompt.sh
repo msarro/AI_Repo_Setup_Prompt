@@ -73,6 +73,8 @@ while IFS= read -r rule; do
 done <<'RULES'
 first build a tracer bullet
 Build only what the issue asks for
+**Negative tests**
+**Regression tests**
 RULES
 
 echo "$passed passed, $failed failed"

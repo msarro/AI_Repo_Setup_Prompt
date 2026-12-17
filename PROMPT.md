@@ -80,6 +80,19 @@ Work in small steps that I can review, never in one large chunk.
 - **Never weaken, skip or delete a test, or turn off a check, to make something pass.**
   If a requirement change means a test's expectation must change, tell me which test and
   why before changing it, and list it in the pull request.
+- Use every kind of test below that fits the change, and say in the pull request which
+  you left out and why:
+  - **Unit tests**: each small piece works on its own.
+  - **End-to-end tests**: the pieces work together, for the main things a person does.
+  - **Negative tests**: for every behavior, also test what must not happen. Invalid,
+    missing, malformed, oversized, out-of-order and hostile input is rejected or handled
+    safely. Every place that reads outside data (what people type, files, network
+    responses) needs them.
+  - **Regression tests**: start every bug fix with a test that reproduces the bug, and keep
+    that test for good.
+  - **Smoke test**: the finished, built app starts and its main screen or command works.
+- If there is no good way to test something automatically, tell me, and agree with me on
+  how we check it instead.
 - Passing tests are not enough for anything people see or hear: run the app and look at
   it (for example, take screenshots) before saying it works.
 
@@ -91,7 +104,8 @@ the install step).
 
 - formatting
 - linting
-- tests
+- tests: all of them every time, not only the new ones, so a change cannot quietly break
+  something that worked before
 - a scan for passwords, keys and tokens in every file and the whole git history
 - a scan for dependencies with known vulnerabilities, failing at any severity. If no fix
   exists, ask me.
@@ -199,5 +213,7 @@ you close without merging:
    the pipeline. You may skip the local hooks with `--no-verify` for this demonstration
    only, and must say so.
 3. A direct push to the default branch is refused.
+4. Invalid input is rejected, and a negative test proves it. If nothing reads input yet,
+   show me this with the first slice (section 2a).
 
 If you are stuck, or a rule blocks you, stop and ask me. Never work around a rule.
