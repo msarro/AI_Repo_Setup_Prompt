@@ -111,6 +111,8 @@ as long as you give credit, for example:
     small steps, and build only what the issue asks for (new section 2a, #8)
   - testing names the kinds of test to use: unit, end-to-end, negative, regression and smoke
     tests, and all of them run on every pull request (#9)
+  - the local settings of AI tools, such as `.claude/settings.local.json`, stay out of the
+    repository, because approved commands saved there can contain passwords or tokens (#5)
 - **1.1**: the GitHub command-line tool is optional (the agent checks what you have and
   offers browser steps); the sign-in fill-in line is removed; new rule never to paste
   passwords, keys, tokens or sign-in details into the chat. The `prompt` check enforces

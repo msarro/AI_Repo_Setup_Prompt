@@ -162,6 +162,17 @@ Keep two things separate, and record each in a decision record:
   messages. Use environment variables or a secrets store, and ignore `.env` files.
 - If a secret is ever committed, treat it as compromised: tell me at once so it can be
   revoked, then remove it.
+- Before the first commit, add the local settings of every AI tool we use to `.gitignore`,
+  for example `.claude/settings.local.json` for Claude Code. Commands I approved are saved
+  there, and they can contain passwords or tokens. Read each tool's documentation to see
+  which of its files are meant to be shared and which are not.
+- Before every commit, look at the list of files it will contain, including hidden ones
+  (names that start with a dot). Never commit a hidden file whose purpose you cannot
+  explain to me.
+- `.gitignore` does not affect files that are already committed. If one of these files is,
+  tell me, treat any secret in it as compromised, and stop tracking it.
+- Never copy the contents of `.env` files, key files or sign-in settings into this
+  conversation, an issue, a pull request or a log.
 
 ## 8. Environments and infrastructure
 
@@ -215,5 +226,8 @@ you close without merging:
 3. A direct push to the default branch is refused.
 4. Invalid input is rejected, and a negative test proves it. If nothing reads input yet,
    show me this with the first slice (section 2a).
+5. `.env` and the AI tool's local settings file are ignored by this repository's own
+   `.gitignore` (`git check-ignore -v` names the file each rule comes from), and neither is
+   already committed.
 
 If you are stuck, or a rule blocks you, stop and ask me. Never work around a rule.

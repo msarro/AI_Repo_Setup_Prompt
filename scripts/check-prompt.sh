@@ -66,6 +66,7 @@ first build a tracer bullet
 Build only what the issue asks for
 **Negative tests**
 **Regression tests**
+.claude/settings.local.json
 RULES
 
 exit $fail
