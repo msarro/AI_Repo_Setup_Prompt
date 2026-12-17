@@ -6,6 +6,7 @@ here=$(dirname "$0")
 root="$here/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+skill=skills/project-guardrails
 passed=0
 failed=0
 
@@ -13,6 +14,8 @@ fresh() {
   rm -rf "$tmp/case"
   mkdir -p "$tmp/case"
   cp "$root/PROMPT.md" "$root/README.md" "$tmp/case/" 2>/dev/null || true
+  mkdir -p "$tmp/case/$skill"
+  cp "$root/$skill/SKILL.md" "$root/$skill/PROMPT.md" "$tmp/case/$skill/" 2>/dev/null || true
 }
 # Rewrites the case's PROMPT.md with an awk program.
 mutate() {
@@ -63,6 +66,18 @@ expect fail "a deleted no-pasting rule is caught"
 fresh
 mutate '{ print } /Where the code lives: \[/ { print "- My organization'"'"'s single sign-on: [NAME]" }'
 expect fail "a fill-in line asking for sign-in details is caught"
+
+fresh
+echo "an extra line" >> "$tmp/case/$skill/PROMPT.md"
+expect fail "a skill copy of the prompt that differs from PROMPT.md is caught"
+
+fresh
+rm -f "$tmp/case/$skill/PROMPT.md"
+expect fail "a missing skill copy of the prompt is caught"
+
+fresh
+rm -f "$tmp/case/$skill/SKILL.md"
+expect fail "a missing SKILL.md is caught"
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

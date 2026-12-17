@@ -6,7 +6,8 @@ blocks you, stop and ask the owner. Never work around it.
 ## What this repository is
 
 `PROMPT.md` is a prompt that people copy into an AI coding agent to set up a new project
-safely. `README.md` explains how to use it. The prompt is the product: treat every word as
+safely. `skills/project-guardrails/` offers the same prompt as a Claude Code skill.
+`README.md` explains how to use both. The prompt is the product: treat every word as
 something hundreds of people will paste.
 
 ## Workflow
@@ -23,8 +24,9 @@ something hundreds of people will paste.
 
 - **Keep it general.** No organization-specific tools, private links, internal names or
   paid services as requirements. Organizations make their own editions (see the README).
-- **Every change to `PROMPT.md`** raises the version in its title and adds an entry to the
-  README's version list. `scripts/check-prompt.sh` enforces this.
+- **Every change to `PROMPT.md`** raises the version in its title, adds an entry to the
+  README's version list, and is copied to `skills/project-guardrails/PROMPT.md` (the Claude
+  Code skill's copy). `scripts/check-prompt.sh` enforces all three.
 - **Never remove or weaken a safety rule** in the prompt, or one of the phrases
   `scripts/check-prompt.sh` requires, without the owner's explicit OK in the issue.
 - Keep the README's description of the prompt in step with the prompt.

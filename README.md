@@ -47,6 +47,19 @@ push to main being rejected.
 6. If you work alone, consider a colleague or a second account as a reviewer. Otherwise
    "review" means reading your own pull requests.
 
+## Or use it as a Claude Code skill
+
+If you use [Claude Code](https://code.claude.com/docs/en/skills), you can install the prompt
+as a skill instead of pasting it. Copy the folder
+[`skills/project-guardrails`](skills/project-guardrails) into `~/.claude/skills/` on your
+computer. Then, in a new, empty project folder, ask Claude to set up the project, for
+example: "set up a new project here for a book club tracker". Claude follows the same
+prompt, asks about anything missing (such as what you are building and where the code
+lives), and then asks all of its questions at once, as above.
+
+The skill is meant for new projects only. Its copy of the prompt is identical to
+`PROMPT.md`, and the `prompt` check makes sure it stays that way.
+
 ## What it does not do for you
 
 - **It does not replace reading the pull requests.** Tests written by the same AI that wrote
@@ -81,8 +94,8 @@ documentation, checks and a reviewed pull request.
 ## Contributing
 
 Changes go through an issue and a pull request that the owner merges; `main` is locked.
-Every change to `PROMPT.md` raises the version in its title and adds an entry below. Before
-pushing, run:
+Every change to `PROMPT.md` raises the version in its title and adds an entry below, and is
+copied to `skills/project-guardrails/PROMPT.md`. Before pushing, run:
 
 ```sh
 git config core.hooksPath .githooks   # once: turns on the local checks
