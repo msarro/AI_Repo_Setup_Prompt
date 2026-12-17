@@ -64,5 +64,16 @@ fresh
 mutate '{ print } /Where the code lives: \[/ { print "- My organization'"'"'s single sign-on: [NAME]" }'
 expect fail "a fill-in line asking for sign-in details is caught"
 
+# Rules added in v1.2: deleting any one of them must be caught.
+while IFS= read -r rule; do
+  [ -n "$rule" ] || continue
+  fresh
+  mutate "index(\$0, \"$rule\") == 0"
+  expect fail "a deleted rule is caught: $rule"
+done <<'RULES'
+first build a tracer bullet
+Build only what the issue asks for
+RULES
+
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]

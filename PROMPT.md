@@ -1,4 +1,4 @@
-# Project guardrails prompt (v1.1)
+# Project guardrails prompt (v1.2)
 
 <!--
 Paste everything below the line into Claude Code (or another coding agent) at the
@@ -60,6 +60,18 @@ progresses: test written and failing, pull request opened, and so on.
 - **Never approve or merge a pull request yourself, and never push to the default branch.**
 - On GitHub Free, branch protection works only on public repositories. If you cannot
   turn it on, stop and tell me.
+
+## 2a. One thin slice at a time (tracer bullets)
+
+Work in small steps that I can review, never in one large chunk.
+
+- For the project, and again for each major feature, first build a tracer bullet: the
+  thinnest slice that works from end to end through every layer (for example screen,
+  logic, storage, build and delivery), with tests. It is real code that we keep and build
+  on, not a throwaway demo.
+- Show me that slice working before you widen it. Then add to it in small pull requests.
+- **Build only what the issue asks for.** If I ask for a way to create something, do not
+  also add editing, deleting or sign-in. Suggest extras as new issues instead.
 
 ## 3. Tests first
 

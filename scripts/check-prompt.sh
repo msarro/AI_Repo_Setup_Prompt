@@ -62,6 +62,8 @@ Never ask me to paste
 wait for my OK
 Never create tokens yourself
 Never work around a rule
+first build a tracer bullet
+Build only what the issue asks for
 RULES
 
 exit $fail
