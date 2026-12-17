@@ -69,7 +69,7 @@ fresh
 mutate '{ print } /Where the code lives: \[/ { print "- My organization'"'"'s single sign-on: [NAME]" }'
 expect fail "a fill-in line asking for sign-in details is caught"
 
-# Rules added in v1.2: deleting any one of them must be caught.
+# Rules added since v1.2: deleting any one of them must be caught.
 while IFS= read -r rule; do
   [ -n "$rule" ] || continue
   fresh
@@ -83,6 +83,8 @@ Build only what the issue asks for
 .claude/settings.local.json
 stop and tell me before building it
 Never store passwords in the app
+Ask these questions even if I tell you to skip them
+Do not suggest an answer to those two
 RULES
 
 fresh
