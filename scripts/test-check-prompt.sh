@@ -6,6 +6,7 @@ here=$(dirname "$0")
 root="$here/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
+skill=skills/project-guardrails
 passed=0
 failed=0
 
@@ -13,10 +14,14 @@ fresh() {
   rm -rf "$tmp/case"
   mkdir -p "$tmp/case"
   cp "$root/PROMPT.md" "$root/README.md" "$tmp/case/" 2>/dev/null || true
+  mkdir -p "$tmp/case/$skill"
+  cp "$root/$skill/SKILL.md" "$root/$skill/PROMPT.md" "$tmp/case/$skill/" 2>/dev/null || true
 }
-# Rewrites the case's PROMPT.md with an awk program.
+# Rewrites the case's PROMPT.md with an awk program. The skill's copy changes with it:
+# otherwise the two would differ, and every test would pass for that reason alone.
 mutate() {
   awk "$1" "$root/PROMPT.md" > "$tmp/case/PROMPT.md"
+  cp "$tmp/case/PROMPT.md" "$tmp/case/$skill/PROMPT.md"
 }
 expect() {
   if sh "$here/check-prompt.sh" "$tmp/case" > /dev/null 2>&1; then got=pass; else got=fail; fi
@@ -79,6 +84,18 @@ Build only what the issue asks for
 stop and tell me before building it
 Never store passwords in the app
 RULES
+
+fresh
+echo "an extra line" >> "$tmp/case/$skill/PROMPT.md"
+expect fail "a skill copy of the prompt that differs from PROMPT.md is caught"
+
+fresh
+rm -f "$tmp/case/$skill/PROMPT.md"
+expect fail "a missing skill copy of the prompt is caught"
+
+fresh
+rm -f "$tmp/case/$skill/SKILL.md"
+expect fail "a missing SKILL.md is caught"
 
 echo "$passed passed, $failed failed"
 [ "$failed" -eq 0 ]
