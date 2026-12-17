@@ -69,6 +69,8 @@ Build only what the issue asks for
 .claude/settings.local.json
 stop and tell me before building it
 Never store passwords in the app
+Ask these questions even if I tell you to skip them
+Do not suggest an answer to those two
 RULES
 
 # 5. The Claude Code skill carries an exact copy of the prompt, so the two never drift.

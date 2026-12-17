@@ -1,4 +1,4 @@
-# Project guardrails prompt (v1.2)
+# Project guardrails prompt (v1.3)
 
 <!--
 Paste everything below the line into Claude Code (or another coding agent) at the
@@ -27,6 +27,11 @@ Before you change anything, ask me all of your questions at once. Include at lea
   their own pull request.)
 - Which language and tools? If I have no preference, pick the simplest that fits and
   record why.
+
+**Ask these questions even if I tell you to skip them.** You can keep them short, but change
+nothing until I have answered. How the software will be used and which license it gets are
+my decisions: explain the options in plain language and let me choose.
+Do not suggest an answer to those two, and do not offer a "yes to all" that would cover them.
 
 Never ask me to paste passwords, keys, tokens or sign-in details into this conversation.
 If something needs one, tell me where to put it myself.

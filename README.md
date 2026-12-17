@@ -41,8 +41,9 @@ push to main and invalid input being rejected.
 1. Open [`PROMPT.md`](PROMPT.md), copy everything below the line, and fill in the two
    `[BRACKETED]` lines: what you are building, and where the code lives.
 2. Paste it into your agent as the first message in the new project.
-3. Answer its questions carefully. How the software will be used decides which dependency
-   licenses are allowed.
+3. Answer its questions carefully. It asks them even if you tell it to skip them, because some
+   answers are yours alone: how the software will be used decides which dependency licenses
+   are allowed.
 4. Review and merge its pull requests yourself. The agent never merges.
 5. **Never paste passwords, keys, tokens or sign-in details into the chat.** If the agent
    needs one, it should tell you where to put it yourself. If your app is for your
@@ -119,6 +120,8 @@ as long as you give credit, for example:
 
 ## Versions
 
+- **1.3**: the agent asks its questions even when told to skip them, and never suggests an
+  answer for how the software will be used or which license it gets (#13)
 - **1.2**:
   - tracer bullets: build one thin, working slice from end to end first, then widen it in
     small steps, and build only what the issue asks for (new section 2a, #8)
