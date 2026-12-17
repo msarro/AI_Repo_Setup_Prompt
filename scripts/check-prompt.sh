@@ -62,6 +62,13 @@ Never ask me to paste
 wait for my OK
 Never create tokens yourself
 Never work around a rule
+first build a tracer bullet
+Build only what the issue asks for
+**Negative tests**
+**Regression tests**
+.claude/settings.local.json
+stop and tell me before building it
+Never store passwords in the app
 RULES
 
 # 5. The Claude Code skill carries an exact copy of the prompt, so the two never drift.

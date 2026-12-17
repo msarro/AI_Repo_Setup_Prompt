@@ -1,0 +1,10 @@
+# Local settings of AI tools: approved commands saved there can contain passwords or tokens
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Passwords, keys and tokens
+.env
+.env.*
+!.env.example
+
+.DS_Store

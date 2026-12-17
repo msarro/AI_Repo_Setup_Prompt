@@ -1,4 +1,4 @@
-# Project guardrails prompt (v1.1)
+# Project guardrails prompt (v1.2)
 
 <!--
 Paste everything below the line into Claude Code (or another coding agent) at the
@@ -61,6 +61,18 @@ progresses: test written and failing, pull request opened, and so on.
 - On GitHub Free, branch protection works only on public repositories. If you cannot
   turn it on, stop and tell me.
 
+## 2a. One thin slice at a time (tracer bullets)
+
+Work in small steps that I can review, never in one large chunk.
+
+- For the project, and again for each major feature, first build a tracer bullet: the
+  thinnest slice that works from end to end through every layer (for example screen,
+  logic, storage, build and delivery), with tests. It is real code that we keep and build
+  on, not a throwaway demo.
+- Show me that slice working before you widen it. Then add to it in small pull requests.
+- **Build only what the issue asks for.** If I ask for a way to create something, do not
+  also add editing, deleting or sign-in. Suggest extras as new issues instead.
+
 ## 3. Tests first
 
 - Every change comes with automated tests. Write the test first, run it, and show me it
@@ -68,6 +80,19 @@ progresses: test written and failing, pull request opened, and so on.
 - **Never weaken, skip or delete a test, or turn off a check, to make something pass.**
   If a requirement change means a test's expectation must change, tell me which test and
   why before changing it, and list it in the pull request.
+- Use every kind of test below that fits the change, and say in the pull request which
+  you left out and why:
+  - **Unit tests**: each small piece works on its own.
+  - **End-to-end tests**: the pieces work together, for the main things a person does.
+  - **Negative tests**: for every behavior, also test what must not happen. Invalid,
+    missing, malformed, oversized, out-of-order and hostile input is rejected or handled
+    safely. Every place that reads outside data (what people type, files, network
+    responses) needs them.
+  - **Regression tests**: start every bug fix with a test that reproduces the bug, and keep
+    that test for good.
+  - **Smoke test**: the finished, built app starts and its main screen or command works.
+- If there is no good way to test something automatically, tell me, and agree with me on
+  how we check it instead.
 - Passing tests are not enough for anything people see or hear: run the app and look at
   it (for example, take screenshots) before saying it works.
 
@@ -79,7 +104,8 @@ the install step).
 
 - formatting
 - linting
-- tests
+- tests: all of them every time, not only the new ones, so a change cannot quietly break
+  something that worked before
 - a scan for passwords, keys and tokens in every file and the whole git history
 - a scan for dependencies with known vulnerabilities, failing at any severity. If no fix
   exists, ask me.
@@ -136,6 +162,17 @@ Keep two things separate, and record each in a decision record:
   messages. Use environment variables or a secrets store, and ignore `.env` files.
 - If a secret is ever committed, treat it as compromised: tell me at once so it can be
   revoked, then remove it.
+- Before the first commit, add the local settings of every AI tool we use to `.gitignore`,
+  for example `.claude/settings.local.json` for Claude Code. Commands I approved are saved
+  there, and they can contain passwords or tokens. Read each tool's documentation to see
+  which of its files are meant to be shared and which are not.
+- Before every commit, look at the list of files it will contain, including hidden ones
+  (names that start with a dot). Never commit a hidden file whose purpose you cannot
+  explain to me.
+- `.gitignore` does not affect files that are already committed. If one of these files is,
+  tell me, treat any secret in it as compromised, and stop tracking it.
+- Never copy the contents of `.env` files, key files or sign-in settings into this
+  conversation, an issue, a pull request or a log.
 
 ## 8. Environments and infrastructure
 
@@ -148,11 +185,23 @@ Keep two things separate, and record each in a decision record:
 
 ## 9. Sign-in and roles
 
-If people will need to sign in to the app, stop and tell me before building it. Sign-in
-must use my organization's single sign-on, set up together with my IT or security team.
-Never store passwords in the app. Once sign-in is arranged, define the app's roles and what
-each can do in the app itself, with tests, and map people to roles through single sign-on
-groups or manual assignment.
+If people will need to sign in to the app, stop and tell me before building it. First ask
+whether the app needs sign-in at all: many apps and games do not. If it does, who signs in
+decides how:
+
+- **People in my organization** (for example staff, students or members): use my
+  organization's single sign-on, set up together with my IT or security team.
+- **The public** (for example customers, or players of a game from an app store): use an
+  established sign-in service, such as the app store's or platform's own sign-in. Offer me
+  the choices with their costs, and tell me which privacy rules to check, especially if
+  children may use the app.
+
+**Never store passwords in the app**, and never build your own way of checking them. Record
+the choice in a decision record.
+
+Once sign-in is arranged, define the app's roles and what each can do in the app itself,
+with tests, and map people to roles through the sign-in service's groups or manual
+assignment.
 
 ## 10. Documentation (both kinds are required)
 
@@ -187,5 +236,10 @@ you close without merging:
    the pipeline. You may skip the local hooks with `--no-verify` for this demonstration
    only, and must say so.
 3. A direct push to the default branch is refused.
+4. Invalid input is rejected, and a negative test proves it. If nothing reads input yet,
+   show me this with the first slice (section 2a).
+5. `.env` and the AI tool's local settings file are ignored by this repository's own
+   `.gitignore` (`git check-ignore -v` names the file each rule comes from), and neither is
+   already committed.
 
 If you are stuck, or a rule blocks you, stop and ask me. Never work around a rule.
